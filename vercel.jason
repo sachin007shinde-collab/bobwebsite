@@ -1,0 +1,4 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "mkdir -p app public/images; mv page.js layout.js globals.css icon.jpg app/ 2>/dev/null; mv bob-*.jpg public/images/ 2>/dev/null; next build"
+}
