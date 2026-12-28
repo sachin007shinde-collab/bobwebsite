@@ -1,53 +1,146 @@
-@import url("https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap");
-:root { --navy:#1b3440; --deep:#132731; --panel:#22404e; --yellow:#f9c400; --white:#fff; --soft:#c3d2d9; }
-* { box-sizing:border-box; margin:0; }
-html { scroll-behavior:smooth; scroll-padding-top:5rem; }
-body { background:var(--navy); color:var(--white); font:1.05rem/1.65 Mukta, system-ui, sans-serif; }
-a { color:inherit; }
-img { display:block; max-width:100%; }
-header, section, footer { padding:1rem max(1.25rem, calc(50% - 560px)); }
-section { padding-block:5rem; }
-header { position:sticky; top:0; z-index:5; background:var(--deep); border-bottom:3px solid var(--yellow); }
-header, nav { display:flex; gap:1.5rem; align-items:center; justify-content:space-between; flex-wrap:wrap; }
-.brand { display:flex; align-items:center; gap:.6rem; color:var(--yellow); font-weight:800; font-size:1.3rem; text-decoration:none; }
-.brand img { width:2.8rem; border-radius:50%; }
-nav a { text-decoration:none; }
-nav a:hover { color:var(--yellow); }
-button { font:inherit; cursor:pointer; background:none; color:inherit; border:1px solid var(--yellow); border-radius:99px; padding:.25rem 1.1rem; }
-.btn { display:inline-block; background:var(--yellow); color:var(--deep); font-weight:600; text-decoration:none; padding:.75rem 1.6rem; border:2px solid var(--yellow); border-radius:99px; }
-.btn.ghost { background:none; color:var(--yellow); }
-.hero { display:grid; grid-template-columns:1.3fr 1fr; gap:3rem; align-items:center; min-height:80vh; background:radial-gradient(circle at 80% 40%, var(--panel), var(--navy) 60%); }
-.hero h1 { font-size:clamp(2.4rem, 6vw, 4.4rem); line-height:1.15; font-weight:800; }
-.hero p { margin:1.25rem 0 2rem; font-size:1.35rem; color:var(--soft); }
-.hero img { border-radius:50%; aspect-ratio:1; object-fit:cover; border:6px solid var(--yellow); box-shadow:0 30px 60px #0007; }
-.actions, .filters { display:flex; gap:.75rem; flex-wrap:wrap; }
-h2 { font-size:2.2rem; margin-bottom:2rem; }
-h2::after { content:""; display:block; width:4rem; height:5px; background:var(--yellow); }
-h3 { font-size:1.4rem; }
-#services, .how, footer { background:var(--deep); }
-.slices, .how ol { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
-.slices div, .how li { background:var(--panel); padding:2rem; border-radius:1rem; border-top:5px solid var(--yellow); transition:transform .2s; }
-.slices div:hover { transform:translateY(-6px); }
-.slices h3 { color:var(--yellow); }
-.how ol { list-style:none; padding:0; counter-reset:s; }
-.how li::before { counter-increment:s; content:counter(s); display:grid; place-items:center; width:2.8rem; height:2.8rem; border-radius:50%; background:var(--yellow); color:var(--deep); font-weight:800; margin-bottom:1rem; }
-.filters { margin-bottom:2rem; }
-button[aria-pressed="true"] { background:var(--yellow); color:var(--deep); }
-.work { display:grid; grid-template-columns:repeat(auto-fill, minmax(16rem,1fr)); gap:1.25rem; }
-.work a { display:block; aspect-ratio:1; background:var(--deep); border-radius:1rem; overflow:hidden; border:2px solid transparent; }
-.work a:hover { border-color:var(--yellow); }
-.work img { width:100%; height:100%; object-fit:contain; transition:transform .3s; }
-.work a:hover img { transform:scale(1.04); }
-form { display:grid; grid-template-columns:1fr 1fr; gap:1rem; max-width:46rem; background:var(--panel); padding:2rem; border-radius:1rem; }
-label { display:grid; gap:.25rem; }
-label:has(textarea), form > .btn, form > p { grid-column:1 / -1; }
-input, select, textarea { font:inherit; width:100%; padding:.65rem .8rem; border:0; border-radius:.5rem; background:var(--white); color:var(--deep); }
-:focus-visible { outline:3px solid var(--white); outline-offset:2px; }
-.trap { position:absolute; left:-9999px; }
-footer { padding-block:2.5rem 5rem; color:var(--soft); }
-.float { position:fixed; right:1rem; bottom:1rem; z-index:6; box-shadow:0 6px 20px #0008; }
-@media (max-width:700px) {
-  header { position:static; }
-  .hero, .slices, .how ol, form { grid-template-columns:1fr; }
+"use client";
+import { useState, useEffect } from "react";
+import { createClient } from "@supabase/supabase-js";
+
+// Public values, safe in browser code. Row level security protects the data.
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://tibwujdbarfykbwnynuk.supabase.co";
+const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_TjQGSri8Mo_oYWREob06ww_A8zKAH2_";
+const db = url && key ? createClient(url, key) : null;
+
+const T = {
+  en: {
+    head: "Designing, printing and events",
+    sub: "Your idea, with the touch of our art.",
+    wa: "Message us on WhatsApp",
+    services: "Services", work: "Our work", contact: "Send an enquiry",
+    list: [
+      ["Designing", "Logos, visiting cards, pamphlets, brochures, wedding and invitation cards."],
+      ["Printing", "Flex, pamphlet and vinyl printing."],
+      ["Events", "Talk to us about design and print for your event."],
+    ],
+    about: "Contact us", how: "How it works", all: "All", cats: ["Services", "Branding", "Festivals"], call: "Call now",
+    steps: [["Tell us", "Share your idea on WhatsApp, a call or the form."], ["We design", "We prepare the design and you suggest changes."], ["We deliver", "We print the approved design."]],
+    name: "Name", phone: "Phone", service: "Service", message: "What do you need?",
+    send: "Send enquiry", sending: "Sending…",
+    ok: "Enquiry sent. We will contact you.",
+    fail: "The enquiry was not sent. Please call or WhatsApp 8308956644.",
+  },
+  mr: {
+    head: "डिझाईन, प्रिंटींग आणि इव्हेंट्स",
+    sub: "तुमच्या कल्पनेला आमच्या कलेचा स्पर्श",
+    wa: "व्हॉट्सॲपवर संदेश पाठवा",
+    services: "आमच्या सेवा", work: "आमचे काम", contact: "चौकशी पाठवा",
+    list: [
+      ["डिझाईन", "लोगो, व्हिजीटींग कार्ड, पॅम्प्लेट, ब्रोशर, लग्न पत्रिका आणि निमंत्रण पत्रिका."],
+      ["प्रिंटींग", "फ्लेक्स, पॅम्प्लेट आणि व्हिनायल प्रिंटींग."],
+      ["इव्हेंट्स", "तुमच्या कार्यक्रमाच्या डिझाईन आणि प्रिंटींगसाठी संपर्क साधा."],
+    ],
+    about: "संपर्क", how: "कामाची पद्धत", all: "सर्व", cats: ["सेवा", "ब्रँडिंग", "सण"], call: "कॉल करा",
+    steps: [["कल्पना सांगा", "व्हॉट्सॲप, कॉल किंवा फॉर्मद्वारे तुमची कल्पना सांगा."], ["डिझाईन", "आम्ही डिझाईन तयार करतो आणि तुम्ही बदल सुचवता."], ["वितरण", "मंजूर डिझाईनची आम्ही प्रिंटींग करून देतो."]],
+    name: "नाव", phone: "फोन नंबर", service: "सेवा", message: "तुम्हाला काय हवे आहे?",
+    send: "चौकशी पाठवा", sending: "पाठवत आहे…",
+    ok: "चौकशी पाठवली. आम्ही तुमच्याशी संपर्क करू.",
+    fail: "चौकशी पाठवता आली नाही. कृपया 8308956644 वर कॉल किंवा व्हॉट्सॲप करा.",
+  },
+};
+
+// [image, category index]
+const work = [["marathi-services", 0], ["digital-marketing", 0], ["graphic-design", 0], ["visiting-card", 1],
+  ["brand-banner", 1], ["social-badge", 1], ["independence-day", 2], ["makar-sankranti", 2]];
+
+export default function Home() {
+  const [lang, setLang] = useState("en");
+  const [state, setState] = useState("");
+  const [cat, setCat] = useState(-1);
+  const t = T[lang];
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+
+  async function send(e) {
+    e.preventDefault();
+    const form = e.target;
+    const { website, ...row } = Object.fromEntries(new FormData(form));
+    if (website) return; // spam trap
+    if (!db) return setState("fail");
+    setState("sending");
+    try {
+      const { error } = await db.from("enquiries").insert(row);
+      if (error) return setState("fail");
+      form.reset();
+      setState("ok");
+    } catch { setState("fail"); }
+  }
+
+  return (
+    <>
+      <header>
+        <a className="brand" href="#top"><img src="/images/bob-logo-square.jpg" alt="" />BOB MEDIA</a>
+        <nav>
+          <a href="#services">{t.services}</a>
+          <a href="#work">{t.work}</a>
+          <a href="#contact">{t.about}</a>
+          <button onClick={() => setLang(lang === "en" ? "mr" : "en")}>
+            {lang === "en" ? "मराठी" : "English"}
+          </button>
+        </nav>
+      </header>
+      <main>
+        <section className="hero" id="top">
+          <div>
+            <h1>{t.head}</h1>
+            <p>{t.sub}</p>
+            <div className="actions">
+              <a className="btn" href="https://wa.me/918308956644">{t.wa}</a>
+              <a className="btn ghost" href="tel:+918308956644">{t.call}</a>
+            </div>
+          </div>
+          <img src="/images/bob-logo-square.jpg" alt="BOB MEDIA logo" />
+        </section>
+        <section id="services">
+          <h2>{t.services}</h2>
+          <div className="slices">
+            {t.list.map(([a, b]) => <div key={a}><h3>{a}</h3><p>{b}</p></div>)}
+          </div>
+        </section>
+        <section id="work">
+          <h2>{t.work}</h2>
+          <div className="filters">
+            {[t.all, ...t.cats].map((c, i) => (
+              <button key={c} aria-pressed={cat === i - 1} onClick={() => setCat(i - 1)}>{c}</button>
+            ))}
+          </div>
+          <div className="work">
+            {work.filter(([, c]) => cat < 0 || c === cat).map(([n]) => (
+              <a key={n} href={`/images/bob-${n}.jpg`} target="_blank">
+                <img src={`/images/bob-${n}.jpg`} alt={n.replaceAll("-", " ")} />
+              </a>
+            ))}
+          </div>
+        </section>
+        <section className="how">
+          <h2>{t.how}</h2>
+          <ol>{t.steps.map(([a, b]) => <li key={a}><h3>{a}</h3><p>{b}</p></li>)}</ol>
+        </section>
+        <section id="contact">
+          <h2>{t.contact}</h2>
+          <form onSubmit={send}>
+            <label>{t.name}<input name="name" required maxLength={100} /></label>
+            <label>{t.phone}<input name="phone" type="tel" required maxLength={20} /></label>
+            <label>{t.service}
+              <select name="service">{T.en.list.map(([a], i) => <option key={a} value={a}>{t.list[i][0]}</option>)}</select>
+            </label>
+            <label>{t.message}<textarea name="message" rows={4} maxLength={2000} /></label>
+            <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            <button className="btn" disabled={state === "sending"}>{state === "sending" ? t.sending : t.send}</button>
+            <p role="status">{state === "ok" ? t.ok : state === "fail" ? t.fail : ""}</p>
+          </form>
+        </section>
+      </main>
+      <footer>
+        <p>Shubham Marne, <a href="tel:+918308956644">+91 83089 56644</a></p>
+        <p><a href="mailto:bobmedia6644@gmail.com">bobmedia6644@gmail.com</a>, Instagram: <a href="https://instagram.com/bob_marne_6644">bob_marne_6644</a></p>
+        <p>373, Shaniwar Peth, “Dhanlaxmi”, A Wing, S.No. 7, Opp. Kanya Shala, Pune 411 030</p>
+      </footer>
+      <a className="float btn" href="https://wa.me/918308956644">WhatsApp</a>
+    </>
+  );
 }
-@media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
