@@ -93,7 +93,13 @@ export default function Home() {
               <a className="btn ghost" href="tel:+918308956644">{t.call}</a>
             </div>
           </div>
-          <img src="/images/bob-logo-square.jpg" alt="BOB MEDIA logo" />
+          <div className="logo3d" role="img" aria-label="BOB MEDIA logo">
+            <div className="coin">
+              {Array.from({ length: 21 }, (_, i) => <span key={i} style={{ transform: `translateZ(${i - 10}px)` }} />)}
+              <img src="/images/bob-logo-square.jpg" alt="" />
+              <img className="back" src="/images/bob-logo-square.jpg" alt="" />
+            </div>
+          </div>
         </section>
         <section id="services">
           <h2>{t.services}</h2>
