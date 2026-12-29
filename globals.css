@@ -19,7 +19,14 @@ button { font:inherit; cursor:pointer; background:none; color:inherit; border:1p
 .hero { display:grid; grid-template-columns:1.3fr 1fr; gap:3rem; align-items:center; min-height:80vh; background:radial-gradient(circle at 80% 40%, var(--panel), var(--navy) 60%); }
 .hero h1 { font-size:clamp(2.4rem, 6vw, 4.4rem); line-height:1.15; font-weight:800; }
 .hero p { margin:1.25rem 0 2rem; font-size:1.35rem; color:var(--soft); }
-.hero img { border-radius:50%; aspect-ratio:1; object-fit:cover; border:6px solid var(--yellow); box-shadow:0 30px 60px #0007; }
+.logo3d { perspective:900px; width:min(100%, 24rem); justify-self:center; }
+.coin { position:relative; aspect-ratio:1; transform-style:preserve-3d; animation:spin 10s linear infinite; }
+.logo3d:hover .coin { animation-play-state:paused; }
+.coin > * { position:absolute; inset:0; width:100%; height:100%; border-radius:50%; }
+.coin span { background:#b88f00; }
+.coin img { object-fit:cover; border:8px solid var(--yellow); backface-visibility:hidden; transform:translateZ(11px); }
+.coin img.back { transform:rotateY(180deg) translateZ(11px); }
+@keyframes spin { from { transform:rotateX(8deg) rotateY(0); } to { transform:rotateX(8deg) rotateY(360deg); } }
 .actions, .filters { display:flex; gap:.75rem; flex-wrap:wrap; }
 h2 { font-size:2.2rem; margin-bottom:2rem; }
 h2::after { content:""; display:block; width:4rem; height:5px; background:var(--yellow); }
@@ -50,4 +57,4 @@ footer { padding-block:2.5rem 5rem; color:var(--soft); }
   header { position:static; }
   .hero, .slices, .how ol, form { grid-template-columns:1fr; }
 }
-@media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } .coin { animation:none; transform:rotateX(8deg) rotateY(-25deg); } }
